@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Nixie Clock settings</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<header>
+  <span class="lamp"></span><h1>Nixie Clock</h1>
+  <button id="close" aria-label="Close settings"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+</header>
+<main>
+  <section>
+    <h2>Presets</h2>
+    <div class="chips" id="presets">
+      <button data-preset="classic">Classic</button><button data-preset="cyberpunk">Cyberpunk</button>
+      <button data-preset="night">Night</button><button data-preset="arctic">Arctic</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Window</h2>
+    <div class="row"><span>View</span><div class="seg" data-seg="view"><button data-val="normal">Normal</button><button data-val="mini">Mini</button></div></div>
+    <div class="row"><span>Size</span><input type="range" id="size" min="30" max="240"><output id="sizeOut"></output></div>
+    <div class="row"><span>Pin on top</span><button class="switch" data-toggle="pin" role="switch"></button></div>
+    <div class="row"><span>Pinned opacity</span><input type="range" id="opacity" min="20" max="100"><output id="opacityOut"></output></div>
+    <div class="row"><span>Click-through</span><button class="switch" data-toggle="clickThrough" role="switch"></button></div>
+    <p class="hint">Click-through lets the mouse pass through the clock. Press Ctrl+Alt+C to turn it off again.</p>
+    <div class="row"><span>Snap to corner</span>
+      <div class="seg" id="snap"><button data-snap="tl" title="Top left">↖</button><button data-snap="tr" title="Top right">↗</button><button data-snap="bl" title="Bottom left">↙</button><button data-snap="br" title="Bottom right">↘</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Look</h2>
+    <div class="label">Glow color</div>
+    <div class="swatches" id="swatches"></div>
+    <div class="row"><span>Custom glow</span><input type="color" id="glowCustom"></div>
+    <div class="label">Theme</div>
+    <div class="chips" id="themes"></div>
+    <div class="row"><span>Background</span><div class="seg" data-seg="bg"><button data-val="gradient">Studio</button><button data-val="solid">Solid</button><button data-val="transparent">Clear</button></div></div>
+    <div class="row" id="bgColorRow"><span>Background color</span><input type="color" id="bgColor"></div>
+    <div class="row"><span>Brightness</span><input type="range" id="brightness" min="20" max="100"><output id="brightnessOut"></output></div>
+  </section>
+
+  <section>
+    <h2>Time</h2>
+    <div class="row"><span>Time zone</span><select id="tz" aria-label="Time zone"></select></div>
+    <div class="row"><span>Format</span><div class="seg" data-seg="hour12"><button data-val="false">24-hour</button><button data-val="true">12-hour</button></div></div>
+    <div class="row" id="lzRow"><span>Leading zero</span><button class="switch" data-toggle="leadingZero" role="switch"></button></div>
+    <div class="row"><span>Show seconds</span><button class="switch" data-toggle="showSeconds" role="switch"></button></div>
+    <div class="row" id="apRow"><span>AM/PM lamps</span><button class="switch" data-toggle="ampm" role="switch"></button></div>
+    <div class="row"><span>Blinking separators</span><button class="switch" data-toggle="blink" role="switch"></button></div>
+    <div class="row"><span>Show date</span><div class="seg" data-seg="dateMode"><button data-val="off">Off</button><button data-val="periodic">Each minute</button><button data-val="always">Always</button></div></div>
+    <div class="row" id="doRow"><span>Date order</span><div class="seg" data-seg="dateOrder"><button data-val="mdy">M/D/Y</button><button data-val="dmy">D/M/Y</button><button data-val="ymd">Y/M/D</button></div></div>
+  </section>
+
+  <section>
+    <h2>Effects</h2>
+    <div class="row"><span>Plasma mode</span><button class="switch" data-toggle="plasma" role="switch"></button></div>
+    <div class="row"><span>Plasma burst each hour</span><button class="switch" data-toggle="hourlyBurst" role="switch"></button></div>
+    <div class="row"><span>Mouse stirs plasma</span><button class="switch" data-toggle="plasmaMouse" role="switch"></button></div>
+    <div class="row"><span>Digit change</span><div class="seg" data-seg="transition"><button data-val="cycle">Cycle</button><button data-val="fade">Fade</button><button data-val="instant">Instant</button></div></div>
+    <div class="row"><span>Tube flicker</span><button class="switch" data-toggle="flicker" role="switch"></button></div>
+    <div class="row"><span>Frame rate</span><div class="seg" data-seg="fps"><button data-val="60">Smooth</button><button data-val="30">Eco</button></div></div>
+  </section>
+
+  <section>
+    <h2>Sound</h2>
+    <div class="row"><span>Relay tick each second</span><button class="switch" data-toggle="tick" role="switch"></button></div>
+    <div class="row"><span>Tube hum and plasma sizzle</span><button class="switch" data-toggle="hum" role="switch"></button></div>
+    <div class="row"><span>Chime on the hour</span><button class="switch" data-toggle="chime" role="switch"></button></div>
+    <div class="row" id="volRow"><span>Volume</span><input type="range" id="volume" min="0" max="100"><output id="volumeOut"></output></div>
+  </section>
+
+  <section>
+    <h2>Night dimming</h2>
+    <div class="row"><span>Dim on a schedule</span><button class="switch" data-toggle="nightDim" role="switch"></button></div>
+    <div class="row" id="ndTimes"><span>From</span><input type="time" id="nightStart"><span class="to">until</span><input type="time" id="nightEnd"></div>
+    <div class="row" id="ndLevel"><span>Night brightness</span><input type="range" id="nightLevel" min="5" max="100"><output id="nightLevelOut"></output></div>
+  </section>
+
+  <section>
+    <h2>System</h2>
+    <div class="row"><span>Tray icon</span><button class="switch" data-toggle="tray" role="switch"></button></div>
+    <div class="row" id="mtRow"><span>Minimize to tray</span><button class="switch" data-toggle="minimizeToTray" role="switch"></button></div>
+    <div class="row"><span>Start with Windows</span><button class="switch" data-toggle="startWithWindows" role="switch"></button></div>
+  </section>
+
+  <section>
+    <h2>Shortcuts</h2>
+    <dl class="keys">
+      <dt>Ctrl+Alt+P</dt><dd>Pin on top</dd><dt>Ctrl+Alt+C</dt><dd>Click-through</dd>
+      <dt>Ctrl+Alt+M</dt><dd>Mini mode</dd><dt>Ctrl+Alt+G</dt><dd>Plasma mode</dd>
+      <dt>Ctrl+Alt+H</dt><dd>Hide or show</dd><dt>Ctrl+Alt+S</dt><dd>This panel</dd>
+    </dl>
+    <p class="hint">Double-click the clock for plasma. Scroll over it to resize. Right-click for the menu.</p>
+    <button class="ghost" id="reset">Reset to defaults</button>
+  </section>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>
